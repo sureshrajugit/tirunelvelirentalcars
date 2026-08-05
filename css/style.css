@@ -1339,8 +1339,8 @@
     position: absolute;
     top: -65px;
     padding: 10px 35px;
-    color: var(--bs-white);
-    background: var(--bs-primary);
+    color: var(--bs-primary);
+    border:1px solid var(--bs-primary);
     border-radius: 50px;
     transition: 0.5s;
 }
@@ -1355,7 +1355,13 @@
 
 .categories-carousel .owl-nav .owl-prev:hover,
 .categories-carousel .owl-nav .owl-next:hover {
-    background: var(--bs-secondary);
+    background: var(--bs-primary);
     color: var(--bs-white);
 }
 /*** Cars Categories End ***/
+
+.display-1 {
+    font-size: calc(0.425rem + 0.5vw);
+    font-weight: 600;
+    line-height: 1.2;
+}
