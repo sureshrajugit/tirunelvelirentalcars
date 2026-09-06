@@ -21,9 +21,10 @@
         <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
         <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
 
-
         <!-- Customized Bootstrap Stylesheet -->
         <link href="css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@eonasdan/tempus-dominus@6.9.4/dist/css/tempus-dominus.min.css">
 
         <!-- Template Stylesheet -->
         <link href="css/style.css" rel="stylesheet">
@@ -123,15 +124,32 @@
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="form-floating date" id="date3" data-target-input="nearest">
-                                        <input type="text" class="form-control bg-white border-0" name="datetime" placeholder="Date & Time" data-target="#date3" data-toggle="datetimepicker" />
-                                        <label for="datetime">Date & Time</label>
+                                    <div class="form-floating" id="date3">
+                                        <input type="text"
+                                            id="datetime"
+                                            class="form-control bg-white border-0"
+                                            name="datetime"
+                                            placeholder="Date & Time">
+
+                                        <label for="datetime">Pickup Date & Time</label>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-floating">
                                         <input required type="tel" class="form-control bg-white border-0" name="phone" placeholder="Your Phone" />
                                         <label for="select1">Phone</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input required type="number" class="form-control bg-white border-0" name="adults" placeholder="How Many Adults?" />
+                                        <label for="select1">Adults</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input required type="number" class="form-control bg-white border-0" name="childs" placeholder="How Many Childs?" />
+                                        <label for="select1">Childs</label>
                                     </div>
                                 </div>
                                 <div class="col-12">
@@ -231,6 +249,8 @@
         <script src="lib/waypoints/waypoints.min.js"></script>
         <script src="lib/owlcarousel/owl.carousel.min.js"></script>
         <script src="lib/lightbox/js/lightbox.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@eonasdan/tempus-dominus@6.9.4/dist/js/tempus-dominus.min.js"></script>
         
 
         <!-- Template Javascript -->
@@ -270,6 +290,34 @@
         }
         form.addEventListener("submit", handleSubmit)
     </script>
+    <script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const datePicker = new tempusDominus.TempusDominus(
+        document.getElementById('date3'),
+        {
+            display: {
+                viewMode: 'calendar',
+                components: {
+                    calendar: true,
+                    date: true,
+                    month: true,
+                    year: true,
+                    decades: true,
+                    clock: true,
+                    hours: true,
+                    minutes: true,
+                    seconds: false
+                }
+            },
+            localization: {
+                format: 'dd/MM/yyyy HH:mm'
+            }
+        }
+    );
+
+});
+</script>
     </body>
 
 </html>
